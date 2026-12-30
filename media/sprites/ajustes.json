@@ -1,0 +1,5 @@
+{
+  "ovo": { "topo": 7, "bocaX": 16, "bocaY": 18, "labioY": 21, "larguraBoca": 14 },
+  "girino": { "topo": 7, "bocaX": 16, "bocaY": 14, "labioY": 17, "larguraBoca": 14 },
+  "sapo": { "topo": 3, "bocaX": 15, "bocaY": 11, "labioY": 14, "larguraBoca": 10, "olhos": [[20, 8, 6, 7], [37, 8, 8, 7]] }
+}
