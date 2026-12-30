@@ -1,0 +1,178 @@
+/* painel */
+@font-face {
+  font-family: 'Typoad Minecraft';
+  src: url('fontes/minecraft.ttf');
+}
+@font-face {
+  font-family: 'Typoad Acentos';
+  src: url('fontes/acentos.ttf');
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--vscode-foreground);
+  font:
+    16px/1.25 'Typoad Minecraft',
+    'Typoad Acentos',
+    var(--vscode-font-family, sans-serif);
+}
+main {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding-bottom: 10px;
+}
+
+/* cena */
+#scene {
+  position: relative;
+  flex: 1;
+  min-height: 60px;
+  overflow: hidden;
+  border-bottom: 2px solid var(--vscode-widget-border, var(--vscode-panel-border, #8886));
+}
+#stage {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: block;
+  image-rendering: pixelated;
+  touch-action: none;
+}
+/* balao */
+#bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  padding: 4px 8px;
+  max-width: 210px;
+  box-sizing: border-box;
+  width: max-content;
+  pointer-events: none;
+  line-height: 1.35;
+  background: var(--vscode-editorHoverWidget-background, #252526);
+  color: var(--vscode-editorHoverWidget-foreground, #ccc);
+  border: 1px solid var(--vscode-editorHoverWidget-border, #8886);
+  border-radius: 4px;
+}
+#bubble[hidden] {
+  display: none;
+}
+
+/* botoes */
+#actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 12px;
+}
+button {
+  flex: 1 1 auto;
+  padding: 5px 8px;
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 2px;
+  cursor: pointer;
+  font: inherit;
+  white-space: nowrap;
+  background: var(--vscode-button-secondaryBackground, #3a3d41);
+  color: var(--vscode-button-secondaryForeground, #fff);
+}
+button:hover {
+  background: var(--vscode-button-secondaryHoverBackground, #45494e);
+}
+button:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder, #007fd4);
+  outline-offset: 1px;
+}
+#flies {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+/* status */
+#stats {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 5px 10px;
+  align-items: center;
+  padding: 0 12px;
+}
+label {
+  line-height: 1.2;
+}
+meter {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border: 0;
+  background: none;
+}
+meter::-webkit-meter-inner-element {
+  display: block;
+  height: 6px;
+}
+meter::-webkit-meter-bar {
+  height: 6px;
+  border: 0;
+  border-radius: 0;
+  background: var(--vscode-input-background, #8883);
+  outline: 1px solid var(--vscode-widget-border, #8884);
+}
+meter::-webkit-meter-optimum-value {
+  background: var(--vscode-charts-green, #4a9);
+}
+meter::-webkit-meter-suboptimum-value {
+  background: var(--vscode-charts-orange, #d18616);
+}
+#growth::-webkit-meter-optimum-value {
+  background: var(--vscode-charts-blue, #3794ff);
+}
+#growthText {
+  grid-column: 1 / -1;
+  color: var(--vscode-descriptionForeground, inherit);
+}
+
+/* painel baixo */
+@media (max-height: 360px) {
+  main {
+    padding-bottom: 6px;
+  }
+  #actions {
+    padding: 6px 10px;
+  }
+  button {
+    padding: 2px 6px;
+  }
+  #stats {
+    gap: 2px 8px;
+    padding: 0 10px;
+  }
+}
+@media (max-height: 360px) and (min-width: 220px) {
+  #stats {
+    grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr);
+  }
+}
+@media (max-height: 210px) {
+  #growthText {
+    display: none;
+  }
+}
+@media (max-height: 170px) {
+  #stats {
+    display: none;
+  }
+}
+@media (max-height: 120px) {
+  #actions {
+    display: none;
+  }
+}

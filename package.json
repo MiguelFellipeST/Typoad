@@ -1,0 +1,185 @@
+{
+  "name": "typoad",
+  "displayName": "Typoad, the VS Code toad",
+  "description": "A toad that lives in your sidebar, eats every letter you type and grows with it: egg, tadpole and toad.",
+  "version": "1.6.3",
+  "publisher": "MiguelFSTeixeira",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "pet",
+    "toad",
+    "frog",
+    "tamagotchi",
+    "pixel art",
+    "typing"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "type": "webview",
+          "id": "typoad.view",
+          "name": "Typoad",
+          "icon": "media/view.svg",
+          "visibility": "visible",
+          "initialSize": 2
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "typoad.show",
+        "title": "Show",
+        "category": "Typoad"
+      },
+      {
+        "command": "typoad.pet",
+        "title": "Pet",
+        "category": "Typoad"
+      },
+      {
+        "command": "typoad.feed",
+        "title": "Feed a fly",
+        "category": "Typoad"
+      },
+      {
+        "command": "typoad.play",
+        "title": "Throw the ball",
+        "category": "Typoad"
+      },
+      {
+        "command": "typoad.rename",
+        "title": "Rename",
+        "category": "Typoad",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "typoad.color",
+        "title": "Change color",
+        "category": "Typoad",
+        "icon": "$(symbol-color)"
+      },
+      {
+        "command": "typoad.size",
+        "title": "Change size",
+        "category": "Typoad",
+        "icon": "$(screen-full)"
+      },
+      {
+        "command": "typoad.toggleBlocks",
+        "title": "Toggle eating pasted text",
+        "category": "Typoad"
+      },
+      {
+        "command": "typoad.preview",
+        "title": "Preview another stage",
+        "category": "Typoad"
+      },
+      {
+        "command": "typoad.reloadArt",
+        "title": "Reload art",
+        "category": "Typoad"
+      },
+      {
+        "command": "typoad.reset",
+        "title": "Start over",
+        "category": "Typoad"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "typoad.color",
+          "when": "view == typoad.view",
+          "group": "navigation@0"
+        },
+        {
+          "command": "typoad.size",
+          "when": "view == typoad.view",
+          "group": "navigation@1"
+        },
+        {
+          "command": "typoad.rename",
+          "when": "view == typoad.view",
+          "group": "navigation@2"
+        },
+        {
+          "command": "typoad.preview",
+          "when": "view == typoad.view",
+          "group": "a_config"
+        },
+        {
+          "command": "typoad.toggleBlocks",
+          "when": "view == typoad.view",
+          "group": "a_config"
+        },
+        {
+          "command": "typoad.reset",
+          "when": "view == typoad.view",
+          "group": "z_reset"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Typoad",
+      "properties": {
+        "typoad.color": {
+          "type": "string",
+          "default": "brown",
+          "description": "Color of the toad. Use the command Typoad: Change color to see all of them."
+        },
+        "typoad.size": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "small",
+            "medium",
+            "large"
+          ],
+          "enumDescriptions": [
+            "Fits the panel height.",
+            "Always small.",
+            "Always medium.",
+            "Always large."
+          ],
+          "default": "auto",
+          "description": "Size of the toad."
+        },
+        "typoad.eatPastedText": {
+          "type": "boolean",
+          "default": false,
+          "description": "The toad eats pasted text (Ctrl+V) in blocks, worth up to 500 letters each. When off, a paste is worth 5 letters at most."
+        },
+        "typoad.speechBubbles": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show speech bubbles."
+        },
+        "typoad.breakReminder": {
+          "type": "number",
+          "default": 50,
+          "minimum": 0,
+          "description": "Minutes of non-stop coding before the toad suggests a break. Use 0 to turn it off."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "author": "Miguel Fellipe de Souza Teixeira",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MiguelFellipeST/Typoad.git"
+  }
+}
